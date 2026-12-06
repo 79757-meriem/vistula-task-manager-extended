@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Task Manager</title>
+<title>Task Manager Extended</title>
 <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header>
-    <h1>Task Manager</h1>
-    <p>Vistula Student ID: <span id="student-id">79726</span></p>
+    <h1>Task Manager Extended</h1>
+    <p>Vistula Student ID: <span id="student-id">79757</span></p>
   </header>
 
   <main>
@@ -23,11 +23,37 @@
         <label for="task-description">Description</label>
         <textarea id="task-description" name="task-description"></textarea>
 
+        <label for="task-category">Category</label>
+        <select id="task-category" required></select>
+
         <div class="form-actions">
           <button type="submit" id="task-submit">Add Task</button>
           <button type="button" id="task-cancel-edit" hidden>Cancel</button>
         </div>
       </form>
+    </section>
+
+    <section class="form-section">
+      <h2>Categories</h2>
+      <ul id="category-list"></ul>
+      <form id="category-form">
+        <label for="category-name">New category</label>
+        <input type="text" id="category-name" required />
+        <button type="submit">Add Category</button>
+      </form>
+    </section>
+
+    <section class="form-section">
+      <h2>Filters</h2>
+      <label for="filter-category">Category</label>
+      <select id="filter-category"></select>
+
+      <label for="filter-status">Status</label>
+      <select id="filter-status">
+        <option value="">All</option>
+        <option value="false">Incomplete</option>
+        <option value="true">Completed</option>
+      </select>
     </section>
 
     <section class="list-section">
@@ -38,7 +64,7 @@
     <p id="status-message" role="status"></p>
 
     <footer>
-      <a id="contribution-link" href="contribution.html">Team Contribution Page</a>
+      <a id="statistics-link" href="statistics.html">Statistics</a>
     </footer>
   </main>
 
@@ -46,6 +72,7 @@
     <div class="task-item">
       <h3 class="task-title"></h3>
       <p class="task-description"></p>
+      <p class="task-category"></p>
       <p class="task-status"></p>
       <div class="task-actions">
         <button class="toggle-task" type="button"></button>

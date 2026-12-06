@@ -65,3 +65,15 @@ header {
 footer {
   margin-top: 2rem;
 }
+
+#category-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+#category-form input,
+select {
+  padding: 0.5rem;
+  font-size: 1rem;
+}
