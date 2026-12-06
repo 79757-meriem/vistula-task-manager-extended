@@ -1,47 +1,52 @@
-# Vistula Task Manager
+# Vistula Task Manager Extended
 
-**Student ID:** 79726
+**Student ID:** 79757
 
-A simple Task Manager web app built with plain HTML/CSS/JavaScript, using Supabase (PostgreSQL + auto-generated REST API) as the backend, and deployed via GitHub Pages.
+**Deployed application:** https://79757-meriem.github.io/vistula-task-manager-extended/
 
-## Links
+A task manager with categories and filters, built with HTML, CSS, JavaScript and Supabase.
 
-- **Live app:** https://79726-rida.github.io/vistula-task-manager/
-- **Repository:** https://github.com/79726-rida/vistula-task-manager
-- **Contribution page:** https://79726-rida.github.io/vistula-task-manager/contribution.html
-- **Contribution JSON:** https://79726-rida.github.io/vistula-task-manager/contribution.json
+## Database structure
 
-## Pull Requests (team collaboration)
+The full SQL is in [database.sql](database.sql).
 
-- PR I opened in my partner's repository: _TODO: add link once opened_
-- PR my partner opened in this repository: _TODO: add link once merged_
+### Table: categories
 
-## Tech stack
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | BIGINT | Primary key, generated automatically |
+| name | TEXT | Required |
 
-- Frontend: HTML, CSS, JavaScript (no framework)
-- Database/API: Supabase (PostgreSQL + auto-generated REST API)
-- Hosting: GitHub Pages
+### Table: tasks
 
-## Database schema
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | BIGINT | Primary key, generated automatically |
+| title | TEXT | Required |
+| description | TEXT | Optional |
+| completed | BOOLEAN | Default false |
+| category_id | BIGINT | Foreign key to categories.id |
 
-Table `tasks`:
+## Relationship between tasks and categories
 
-| Column      | Type    | Notes                        |
-| ----------- | ------- | ----------------------------- |
-| id          | bigint  | primary key, auto-generated   |
-| title       | text    | required                      |
-| description | text    | optional                      |
-| completed   | boolean | default `false`                |
-| created_at  | timestamptz | default `now()`            |
+It is a one-to-many relationship. Each task belongs to one category, and each category can have many tasks. The foreign key `tasks.category_id` stores the `id` of the task's category.
 
-Row Level Security is enabled with public policies allowing select/insert/update/delete for this demonstration project (no authentication required).
+## Example REST API requests
 
-## Running locally
+Base URL: `https://nlpukauqurpwszrihtsl.supabase.co/rest/v1`
 
-This is a static site with no build step. Serve the folder with any static file server, e.g.:
+Each request sends the publishable key from `config.json` in the `apikey` header.
 
-```bash
-python3 -m http.server 8000
-```
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| GET | `/categories?select=*` | Get all categories |
+| POST | `/categories` with body `{"name": "Sport"}` | Create a category |
+| GET | `/tasks?select=*,categories(name)` | Get tasks with category names |
+| GET | `/tasks?category_id=eq.1` | Get tasks from one category |
+| GET | `/tasks?completed=eq.false` | Get incomplete tasks |
+| PATCH | `/tasks?id=eq.1` with body `{"category_id": 2}` | Change a task's category |
 
-Then open `http://localhost:8000`.
+## Pull Requests
+
+- Rida's Pull Request in my repository: pending
+- My Pull Request in Rida's repository: pending
